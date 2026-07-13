@@ -2399,7 +2399,7 @@ function renderCSMTable(fd){
     const curVariance = (currentPct!=null && targetPct!=null) ? currentPct - targetPct : null;
     // When no tier filter: use Metrics tab lic_to_target (exact decimal from source of truth)
     // When tier filter: compute live unrounded float (avoids rounding 0.28 → 0 "✓ On Target" bug)
-    const curLicToTarget = !hasTierFilter && m.lic_to_target !== undefined
+    const curLicToTarget = !hasTierFilter && m.lic_to_target != null
       ? m.lic_to_target
       : (curVariance!=null && curVariance<0 ? Math.abs(curVariance*r.total_lic) : (curVariance!=null?0:null));
     return {...r,baseline_pct:baselinePct,current_pct:currentPct,
